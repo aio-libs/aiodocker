@@ -1,6 +1,6 @@
 version: 2
 updates:
-- package-ecosystem: pip
+- package-ecosystem: uv
   directory: "/"
   schedule:
     interval: monthly
@@ -9,7 +9,6 @@ updates:
   open-pull-requests-limit: 10
   groups:
     ci:
-      dependency-type: "development"
       patterns:
         - "mypy*"
         - "pytest*"
@@ -18,7 +17,6 @@ updates:
         - "codecov"
         - "towncrier"
     doc:
-      dependency-type: "development"
       patterns:
         - "sphinx*"
         - "alabaster"

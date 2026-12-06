@@ -1,0 +1,1 @@
+Moved the ``dev``, ``lint``, ``test`` and ``doc`` extras to PEP 735 dependency groups managed by uv, so they are no longer published as package extras. ``make doc``, the CI, and the Read the Docs build now install dependencies with ``uv sync``.

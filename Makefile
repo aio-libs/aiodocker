@@ -10,17 +10,17 @@ endif
 
 
 develop:
-	@uv sync --extra dev --extra lint --extra test --extra doc
+	@uv sync --all-groups
 
 install:
-	@uv sync --extra dev --extra lint --extra test --extra doc
+	@uv sync --all-groups
 	uv run pre-commit install
 
 create-tar:
 	@tar -cvf tests/docker/docker_context.tar -C tests/docker/tar/ .
 
 doc:
-	@make -C docs html SPHINXOPTS="-W -E"
+	@uv run --group doc $(MAKE) -C docs html SPHINXOPTS="-W -E"
 	@echo "open file://`pwd`/docs/_build/html/index.html"
 
 test:
