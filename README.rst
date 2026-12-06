@@ -44,7 +44,7 @@ manages the virtualenv and resolves dependencies from the committed
 .. code-block:: sh
 
    # Install uv first: https://docs.astral.sh/uv/getting-started/installation/
-   uv sync --extra dev --extra lint --extra test --extra doc
+   uv sync --all-groups
    uv run pre-commit install
 
 The ``Makefile`` helpers (``make develop``, ``make install``, ``make lint``,
@@ -60,7 +60,7 @@ environment isn't pinned to ``uv.lock``, so versions may drift from CI.
 
    python -m venv .venv && source .venv/bin/activate
    pip install -U pip
-   pip install -e '.[dev,lint,test,doc]'  # in zsh, you need to escape brackets
+   pip install -e . --group dev --group lint --group test --group doc  # requires pip 25.1+
    pre-commit install
 
 Running tests

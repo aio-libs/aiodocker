@@ -20,7 +20,7 @@ create-tar:
 	@tar -cvf tests/docker/docker_context.tar -C tests/docker/tar/ .
 
 doc:
-	@uv run --group doc $(MAKE) -C docs html SPHINXOPTS="-W -E"
+	@uv run --no-default-groups --group doc $(MAKE) -C docs html SPHINXOPTS="-W -E"
 	@echo "open file://`pwd`/docs/_build/html/index.html"
 
 test:
