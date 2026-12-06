@@ -126,6 +126,8 @@ filterwarnings = [
     "ignore::ResourceWarning:asyncio",
     "ignore:'asyncio.iscoroutinefunction' is deprecated",
     "ignore:The @wait_container_is_ready decorator is deprecated.*:DeprecationWarning",
+    # asyncssh imports DSA at module load; cryptography 51+ deprecates DSA.
+    "ignore:DSA is deprecated and support will be removed:cryptography.utils.CryptographyDeprecationWarning",
 ]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "fixture-scope"
