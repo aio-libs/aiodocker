@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import json
-from collections.abc import AsyncIterator, Mapping, MutableMapping, Sequence
+from collections.abc import AsyncIterator, Awaitable, Mapping, MutableMapping, Sequence
 from typing import Any, List
 
 from .multiplexed import multiplexed_result_list, multiplexed_result_stream
@@ -197,7 +197,7 @@ class DockerServices:
         timestamps: bool = False,
         is_tty: bool = False,
         tail: str = "all",
-    ) -> str | AsyncIterator[str]:
+    ) -> Awaitable[List[str]] | AsyncIterator[str]:
         """
         Retrieve logs of the given service
 

@@ -11,15 +11,16 @@ dynamic = ["version"]
 readme = "README.rst"
 description = "A simple Docker HTTP API wrapper written with asyncio and aiohttp."
 license = { text = "Apache 2.0" }
-requires-python = ">=3.10.0"
+requires-python = ">=3.11.0"
 
 classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: 3.13"
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15"
 ]
 dependencies = [
     # Lower bound: aiohttp 3.11.13 backported the fix for `break` in a `finally`
@@ -37,31 +38,31 @@ ssh = [
     "paramiko>=2.9.0",
 ]
 dev = [
-    "aiohttp==3.13.5",
-    "towncrier==25.8.0",
+    "aiohttp==3.14.5",
+    "towncrier==26.9.0",
 ]
 lint = [
     "pre-commit>=3.5.0",
-    "ruff==0.15.14",
-    "mypy==2.1.0",
+    "ruff==0.17.6",
+    "mypy==2.4.1",
     "types-paramiko",
 ]
 test = [
     "async-timeout~=5.0.1",
     "codecov==2.1.13",
-    "packaging==26.2",
-    "pytest==9.0.3",
-    "pytest-asyncio==1.4.0",
+    "packaging==26.4",
+    "pytest==9.2.0",
+    "pytest-asyncio==1.5.0",
     "pytest-cov==7.1.0",
     "pytest-sugar==1.1.1",
-    "testcontainers==4.14.2",
+    "testcontainers==4.15.0",
     # SSH dependencies for testing SSH functionality
     "asyncssh>=2.14.0",
     "paramiko>=2.9.0",
 ]
 doc = [
     "alabaster==1.0.0",
-    "sphinx==8.1.3",
+    "sphinx==9.0.4",
 ]
 
 [tool.hatch.version]
@@ -127,5 +128,8 @@ filterwarnings = [
     "ignore::ResourceWarning:asyncio",
     "ignore:'asyncio.iscoroutinefunction' is deprecated",
     "ignore:The @wait_container_is_ready decorator is deprecated.*:DeprecationWarning",
+    # asyncssh imports DSA at module load; cryptography 51+ deprecates DSA.
+    "ignore:DSA is deprecated and support will be removed:cryptography.utils.CryptographyDeprecationWarning",
 ]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "fixture-scope"
