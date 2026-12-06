@@ -37,24 +37,24 @@ ssh = [
     "paramiko>=2.9.0",
 ]
 dev = [
-    "aiohttp==3.13.5",
-    "towncrier==25.8.0",
+    "aiohttp==3.14.5",
+    "towncrier==26.9.0",
 ]
 lint = [
     "pre-commit>=3.5.0",
-    "ruff==0.15.14",
-    "mypy==2.1.0",
+    "ruff==0.17.6",
+    "mypy==2.4.1",
     "types-paramiko",
 ]
 test = [
     "async-timeout~=5.0.1",
     "codecov==2.1.13",
-    "packaging==26.2",
-    "pytest==9.0.3",
-    "pytest-asyncio==1.4.0",
+    "packaging==26.4",
+    "pytest==9.2.0",
+    "pytest-asyncio==1.5.0",
     "pytest-cov==7.1.0",
     "pytest-sugar==1.1.1",
-    "testcontainers==4.14.2",
+    "testcontainers==4.15.0",
     # SSH dependencies for testing SSH functionality
     "asyncssh>=2.14.0",
     "paramiko>=2.9.0",
@@ -129,3 +129,4 @@ filterwarnings = [
     "ignore:The @wait_container_is_ready decorator is deprecated.*:DeprecationWarning",
 ]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "fixture-scope"
