@@ -2145,14 +2145,14 @@ wheels = [
 
 [[package]]
 name = "types-paramiko"
-version = "4.0.0.20260518"
+version = "5.1.0.20261125"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "cryptography" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/e4/b6/4cdb11fb6006be6309844dc5f88b6efef3f5ea5352ade42a1e9308570e28/types_paramiko-4.0.0.20260518.tar.gz", hash = "sha256:286f6830945cba63797eedf375ed87138d93198121253afe66c5d6dbcf91318d", size = 29193, upload-time = "2026-05-18T06:06:36.776Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/23/76/8d7de31daad6e5fa3f9f9d477918808b972c44a39eed6e732791bb2b7f3a/types_paramiko-5.1.0.20261125.tar.gz", hash = "sha256:14ef84268446191dcbae130389fc8a1cd00fa13ec1c284e7a4d16ce7f18e7ec8", size = 29071, upload-time = "2026-11-25T10:37:57.975Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/44/a2/1a54b77758c9c175526bd0448de353f0563e71ba1ddc8bd4ac0c835deafd/types_paramiko-4.0.0.20260518-py3-none-any.whl", hash = "sha256:0ffaf1a6eb796833a49653cba4c7be13af51c8269d75234972d6239763dda270", size = 38791, upload-time = "2026-05-18T06:06:35.771Z" },
+    { url = "https://files.pythonhosted.org/packages/72/17/0109216c7b7004c4d3e98badc884ea7b4ec5290bae76e912b7ff280a1534/types_paramiko-5.1.0.20261125-py3-none-any.whl", hash = "sha256:656def1a294b14046d99ede4612c3c352f72f7b73049c8a055827202db3b6dae", size = 37860, upload-time = "2026-11-25T10:37:57.111Z" },
 ]
 
 [[package]]
