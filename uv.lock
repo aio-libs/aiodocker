@@ -15,6 +15,12 @@ dependencies = [
 ]
 
 [package.optional-dependencies]
+ssh = [
+    { name = "asyncssh" },
+    { name = "paramiko" },
+]
+
+[package.dev-dependencies]
 dev = [
     { name = "aiohttp" },
     { name = "towncrier" },
@@ -28,10 +34,6 @@ lint = [
     { name = "pre-commit" },
     { name = "ruff" },
     { name = "types-paramiko" },
-]
-ssh = [
-    { name = "asyncssh" },
-    { name = "paramiko" },
 ]
 test = [
     { name = "async-timeout" },
@@ -49,28 +51,38 @@ test = [
 [package.metadata]
 requires-dist = [
     { name = "aiohttp", specifier = ">=3.11.13,<4.0" },
-    { name = "aiohttp", marker = "extra == 'dev'", specifier = "==3.14.5" },
-    { name = "alabaster", marker = "extra == 'doc'", specifier = "==1.0.0" },
-    { name = "async-timeout", marker = "extra == 'test'", specifier = "~=5.0.1" },
     { name = "asyncssh", marker = "extra == 'ssh'", specifier = ">=2.14.0" },
-    { name = "asyncssh", marker = "extra == 'test'", specifier = ">=2.14.0" },
-    { name = "codecov", marker = "extra == 'test'", specifier = "==2.1.13" },
-    { name = "mypy", marker = "extra == 'lint'", specifier = "==2.4.1" },
-    { name = "packaging", marker = "extra == 'test'", specifier = "==26.4" },
     { name = "paramiko", marker = "extra == 'ssh'", specifier = ">=2.9.0" },
-    { name = "paramiko", marker = "extra == 'test'", specifier = ">=2.9.0" },
-    { name = "pre-commit", marker = "extra == 'lint'", specifier = ">=3.5.0" },
-    { name = "pytest", marker = "extra == 'test'", specifier = "==9.2.0" },
-    { name = "pytest-asyncio", marker = "extra == 'test'", specifier = "==1.5.0" },
-    { name = "pytest-cov", marker = "extra == 'test'", specifier = "==7.1.0" },
-    { name = "pytest-sugar", marker = "extra == 'test'", specifier = "==1.1.1" },
-    { name = "ruff", marker = "extra == 'lint'", specifier = "==0.17.6" },
-    { name = "sphinx", marker = "extra == 'doc'", specifier = "==9.0.4" },
-    { name = "testcontainers", marker = "extra == 'test'", specifier = "==4.15.0" },
-    { name = "towncrier", marker = "extra == 'dev'", specifier = "==26.9.0" },
-    { name = "types-paramiko", marker = "extra == 'lint'" },
 ]
-provides-extras = ["dev", "doc", "lint", "ssh", "test"]
+provides-extras = ["ssh"]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "aiohttp", specifier = "==3.14.5" },
+    { name = "towncrier", specifier = "==26.9.0" },
+]
+doc = [
+    { name = "alabaster", specifier = "==1.0.0" },
+    { name = "sphinx", specifier = "==9.0.4" },
+]
+lint = [
+    { name = "mypy", specifier = "==2.4.1" },
+    { name = "pre-commit", specifier = ">=3.5.0" },
+    { name = "ruff", specifier = "==0.17.6" },
+    { name = "types-paramiko" },
+]
+test = [
+    { name = "async-timeout", specifier = "~=5.0.1" },
+    { name = "asyncssh", specifier = ">=2.14.0" },
+    { name = "codecov", specifier = "==2.1.13" },
+    { name = "packaging", specifier = "==26.4" },
+    { name = "paramiko", specifier = ">=2.9.0" },
+    { name = "pytest", specifier = "==9.2.0" },
+    { name = "pytest-asyncio", specifier = "==1.5.0" },
+    { name = "pytest-cov", specifier = "==7.1.0" },
+    { name = "pytest-sugar", specifier = "==1.1.1" },
+    { name = "testcontainers", specifier = "==4.15.0" },
+]
 
 [[package]]
 name = "aiohappyeyeballs"
