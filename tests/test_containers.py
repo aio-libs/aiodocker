@@ -13,7 +13,10 @@ from aiodocker.exceptions import DockerContainerError, DockerError
 
 
 @pytest.mark.asyncio
-async def test_put_archive_sends_tar_content_type() -> None:
+async def test_put_archive_sends_tar_content_type(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.delenv("DOCKER_TLS_VERIFY", raising=False)
     empty_tar = bytes(1024)  # Two zero-filled end-of-archive blocks.
 
     async def receive_archive(request: web.Request) -> web.Response:
