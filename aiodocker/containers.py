@@ -268,7 +268,7 @@ class DockerContainer:
             f"containers/{self._id}/archive",
             method="PUT",
             data=data,
-            headers={"content-type": "application/json"},
+            headers={"Content-Type": "application/x-tar"},
             params={"path": path},
         ) as response:
             data = await parse_result(response)

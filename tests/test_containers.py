@@ -4,10 +4,31 @@ import sys
 from contextlib import suppress
 
 import pytest
+from aiohttp import web
+from aiohttp.test_utils import TestServer
 
 from aiodocker.containers import DockerContainer
 from aiodocker.docker import Docker
 from aiodocker.exceptions import DockerContainerError, DockerError
+
+
+@pytest.mark.asyncio
+async def test_put_archive_sends_tar_content_type() -> None:
+    empty_tar = bytes(1024)  # Two zero-filled end-of-archive blocks.
+
+    async def receive_archive(request: web.Request) -> web.Response:
+        if request.content_type != "application/x-tar":
+            raise web.HTTPUnsupportedMediaType()
+        assert await request.read() == empty_tar
+        return web.Response()
+
+    app = web.Application()
+    app.router.add_put("/v1.48/containers/cid/archive", receive_archive)
+    async with TestServer(app) as server:
+        async with Docker(
+            url=str(server.make_url("/").origin()), api_version="v1.48"
+        ) as docker:
+            await docker.containers.container("cid").put_archive("/tmp", empty_tar)
 
 
 async def _validate_hello(container: DockerContainer) -> None:

@@ -1,0 +1,1 @@
+Send the correct tar media type when uploading files with :meth:`DockerContainer.put_archive()`.
