@@ -2,12 +2,55 @@ import asyncio
 import secrets
 import sys
 from contextlib import suppress
+from unittest.mock import AsyncMock
 
 import pytest
 
 from aiodocker.containers import DockerContainer
 from aiodocker.docker import Docker
 from aiodocker.exceptions import DockerContainerError, DockerError
+
+
+@pytest.mark.parametrize(
+    ("operation", "args"),
+    [
+        ("start", ()),
+        ("stop", ()),
+        ("restart", ()),
+        ("kill", ()),
+        ("delete", ()),
+        ("rename", ("new-name",)),
+        ("pause", ()),
+        ("unpause", ()),
+    ],
+)
+async def test_lifecycle_waits_for_response_cleanup(
+    monkeypatch: pytest.MonkeyPatch, operation: str, args: tuple[str, ...]
+) -> None:
+    cleanup_started = asyncio.Event()
+    finish_cleanup = asyncio.Event()
+
+    async def exit_response(*_exc: object) -> None:
+        cleanup_started.set()
+        await finish_cleanup.wait()
+
+    response = AsyncMock()
+    response.__aexit__.side_effect = exit_response
+    async with Docker(url="http://127.0.0.1:2375", api_version="v1.44") as docker:
+        monkeypatch.setattr(docker, "_do_query", AsyncMock(return_value=response))
+        container = docker.containers.container("test")
+        request = asyncio.create_task(getattr(container, operation)(*args))
+        cleanup = asyncio.create_task(cleanup_started.wait())
+        try:
+            done, _ = await asyncio.wait(
+                {request, cleanup}, timeout=5, return_when=asyncio.FIRST_COMPLETED
+            )
+            assert done == {cleanup}
+        finally:
+            finish_cleanup.set()
+            cleanup.cancel()
+            await asyncio.gather(cleanup, return_exceptions=True)
+            await asyncio.wait_for(request, timeout=5)
 
 
 async def _validate_hello(container: DockerContainer) -> None:
