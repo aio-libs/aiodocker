@@ -457,6 +457,24 @@ class Docker:
             versioned_api=versioned_api,
         )
 
+    async def _query_no_content(
+        self,
+        path: str,
+        method: str,
+        *,
+        params: JSONObject | None = None,
+        headers: Mapping[str, str | int | bool] | None = None,
+        timeout: float | aiohttp.ClientTimeout | None | Sentinel = SENTINEL,
+    ) -> None:
+        """Release the response and wait for any pending request writer."""
+        async with (
+            self._query(
+                path, method=method, params=params, headers=headers, timeout=timeout
+            ) as response,
+            response,
+        ):
+            pass
+
     async def _do_query(
         self,
         path: str | URL,
