@@ -54,11 +54,16 @@ class MultiplexedResult:
 
     @types.coroutine
     def fetch_raw(self):
-        chunk = self._response.content.iter_chunked(1024).__aiter__()
         while True:
             try:
-                data = yield from chunk.__anext__()
-            except StopAsyncIteration:
+                data = yield from self._response.content.readline().__await__()
+            except (
+                aiohttp.ClientConnectionError,
+                aiohttp.ServerDisconnectedError,
+                asyncio.IncompleteReadError,
+            ):
+                break
+            if not data:
                 break
             return data
 

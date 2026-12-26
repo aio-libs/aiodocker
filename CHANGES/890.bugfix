@@ -1,0 +1,1 @@
+Fixed ``DockerContainer.log()`` returning arbitrarily split chunks for containers with TTY enabled by reading complete lines.
