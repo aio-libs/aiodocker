@@ -1,0 +1,35 @@
+line-length = 88
+src = [
+  "aiodocker",
+  "tests",
+  "examples",
+]
+
+[format]
+preview = true  # enable the black's preview style
+
+[lint]
+ignore = [
+  "E203",
+  "E501",
+  "E731",
+]
+select = [
+  "E",  # pycodestyle errors
+  "F",  # pyflakes
+  "I",  # isort
+  "W",  # pycodestyle warnings
+]
+
+[lint.isort]
+combine-as-imports = true
+known-first-party = [
+  "aiodocker",
+]
+known-third-party = [
+  "aiohttp",
+  "async_timeout",
+  "pytest",
+]
+lines-after-imports = 2
+split-on-trailing-comma = true
