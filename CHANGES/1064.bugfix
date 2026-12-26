@@ -1,0 +1,1 @@
+Wait for aiohttp request cleanup before returning from container lifecycle methods that discard the response.

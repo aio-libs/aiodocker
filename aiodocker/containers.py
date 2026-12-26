@@ -310,22 +310,20 @@ class DockerContainer:
         # Default to infinite timeout for stop operations
         timeout_config = self.docker._resolve_long_running_timeout(timeout)
 
-        async with self.docker._query(
+        await self.docker._query_no_content(
             f"containers/{self._id}/stop",
             method="POST",
             params=params,
             timeout=timeout_config,
-        ):
-            pass
+        )
 
     async def start(self, **kwargs) -> None:
-        async with self.docker._query(
+        await self.docker._query_no_content(
             f"containers/{self._id}/start",
             method="POST",
             headers={"content-type": "application/json"},
             params=kwargs,
-        ):
-            pass
+        )
 
     async def restart(
         self,
@@ -350,13 +348,12 @@ class DockerContainer:
         # Default to infinite timeout for restart operations
         timeout_config = self.docker._resolve_long_running_timeout(timeout)
 
-        async with self.docker._query(
+        await self.docker._query_no_content(
             f"containers/{self._id}/restart",
             method="POST",
             params=params,
             timeout=timeout_config,
-        ):
-            pass
+        )
 
     async def kill(
         self,
@@ -379,13 +376,12 @@ class DockerContainer:
         # Use standard timeout resolution
         timeout_config = self.docker._resolve_long_running_timeout(timeout)
 
-        async with self.docker._query(
+        await self.docker._query_no_content(
             f"containers/{self._id}/kill",
             method="POST",
             params=params,
             timeout=timeout_config,
-        ):
-            pass
+        )
 
     async def wait(
         self,
@@ -432,22 +428,20 @@ class DockerContainer:
         # Default to infinite timeout for delete operations
         timeout_config = self.docker._resolve_long_running_timeout(timeout)
 
-        async with self.docker._query(
+        await self.docker._query_no_content(
             f"containers/{self._id}",
             method="DELETE",
             params=params,
             timeout=timeout_config,
-        ):
-            pass
+        )
 
     async def rename(self, newname) -> None:
-        async with self.docker._query(
+        await self.docker._query_no_content(
             f"containers/{self._id}/rename",
             method="POST",
             headers={"content-type": "application/json"},
             params={"name": newname},
-        ):
-            pass
+        )
 
     async def websocket(self, **params) -> ClientWebSocketResponse:
         if not params:
@@ -677,12 +671,14 @@ class DockerContainer:
         )
 
     async def pause(self) -> None:
-        async with self.docker._query(f"containers/{self._id}/pause", method="POST"):
-            pass
+        await self.docker._query_no_content(
+            f"containers/{self._id}/pause", method="POST"
+        )
 
     async def unpause(self) -> None:
-        async with self.docker._query(f"containers/{self._id}/unpause", method="POST"):
-            pass
+        await self.docker._query_no_content(
+            f"containers/{self._id}/unpause", method="POST"
+        )
 
     def __getitem__(self, key: str) -> Any:
         return self._container[key]
