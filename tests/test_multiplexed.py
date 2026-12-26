@@ -2,8 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from aiodocker.multiplexed import multiplexed_result_list
-from aiodocker.multiplexed import multiplexed_result_stream
+from aiodocker.multiplexed import multiplexed_result_list, multiplexed_result_stream
 
 
 class _Content:
