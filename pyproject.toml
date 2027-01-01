@@ -57,7 +57,7 @@ test = [
     "pytest-asyncio==1.5.0",
     "pytest-cov==7.1.0",
     "pytest-sugar==1.1.1",
-    "testcontainers==4.15.0",
+    "testcontainers==4.16.0",
     # SSH dependencies for testing SSH functionality
     "asyncssh>=2.14.0",
     "paramiko>=2.9.0",
